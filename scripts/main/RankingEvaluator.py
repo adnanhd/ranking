@@ -46,7 +46,7 @@ if __name__ == '__main__':
     corpus.extend([(eval(line), False)
                    # line {'question':'str','answer':'str','source':'str'}
                    for line in negative_samples.readlines()])
-    test2_set = [(eval(line), True) for line in alperens_samples.readlines()]
+    predict_set = [eval(line) for line in alperens_samples.readlines()]
 
     random.shuffle(corpus)
     train_set = corpus[:int(len(corpus)*.8)]
@@ -58,19 +58,8 @@ if __name__ == '__main__':
     re = RankingEvaluator()
     re.fit(train_set)
     re.test(tests_set)
-
-    for line in test2_set:
+    
+    for instance in predict_set:
         print("Source: {0}\nQuestion: {1}\nAnswer: {2}\nCategory: {3}\n\n\n".format(
-            line[0]['source'], line[0]['question'], line[0]['answer'], line[1]))
-
-    q = ' '
-    a = ' '
-    s = ' '
-    while q != '' and a != '' and s != '':
-        q = input('question> ')
-        a = input('answer> ')
-        s = input('source> ')
-        print('\n')
-
-        re.predict({'question': q, 'answer': a, 'source': s})
-        print('\n\n')
+                 instance['source'],  instance['question'],  instance['answer'], re.predict( instance)))
+    

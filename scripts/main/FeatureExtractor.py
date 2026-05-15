@@ -26,10 +26,10 @@ class Featurable:
         return self.tokens
 
     def get_pos_tags(self):
-        return [pos for (token, pos) in self.ps_tag]
+        return self.ps_tag
 
     def get_ne_chunks(self):
-        return [nec for (token, nec) in self.nchunk]
+        return self.nchunk
 
     def get_stems(self):
         return [porter.stem(token.lower()) for token in self.tokens]
@@ -102,9 +102,7 @@ class Sentence:
 if __name__ == '__main__':
     stops = tuple([word for word in nltk.corpus.stopwords.words('english')
                    if not word.startswith('wh') or word.startswith('how')])
-    test = {'question': "Who are interns in enocta?",
-            'source': "Adnan and Asrin are interns in Enocta Technologies in Asia",
-            'answer': "Adnan and Asrin"}
+    test = {'answer': 'Rwandan Civil War', 'question': 'What war was fought between the Rwandan Armed Forces and the rebel Rwandan Patriotic Front?', 'source': 'The Rwandan Civil War was a civil war in Rwanda fought between the Rwandan Armed Forces, representing the government of Rwanda, and the rebel Rwandan Patriotic Front (RPF) from 1 October 1990 to 18 July 1994.'}
 
     wf = Featurable(test['question'] + test['source'] + test['answer'])
     s = Sentence(test)

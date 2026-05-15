@@ -4,6 +4,19 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [{
+            "name": "Python: toJson",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/main/toJson.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/scripts",
+            "args": [
+                "${workspaceFolder}/scripts/que",
+                "${workspaceFolder}/scripts/tests/positive_samples.txt",
+                "${workspaceFolder}/scripts/tests/negative_samples.txt"
+            ]
+        },
+        {
             "name": "Python: Current File",
             "type": "python",
             "request": "launch",
@@ -25,9 +38,9 @@
                 "--max-length 30",
                 "--downweight-pro",
                 "<",
-                "tests/articleEnocta.txt",
+                "tests/tale-of-two-cities.9.txt",
                 ">",
-                "tests/articleEnocta.questions"
+                "tests/tale-of-two-cities.9.questions"
             ]
         },
         {
@@ -45,7 +58,7 @@
                 "--downweight-pro",
                 "<",
                 "tests/articleEnocta.txt",
-                ">",
+                ">>",
                 "tests/articleEnocta.questions"
             ],
             "projectName": "Ranking_68d95c2a"
