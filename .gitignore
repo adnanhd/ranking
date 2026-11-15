@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.classpath
+/scripts/input
+/scripts/output.*
+/scripts/model/bad_samples.txt
+/tests/output-*.txt
